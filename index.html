@@ -1,23 +1,811 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LAVÉRA — Elegance in Every Detail | Luxury Women's Fashion</title>
-    <meta
-      name="description"
-      content="Discover LAVÉRA — contemporary luxury women's fashion crafted for timeless elegance. Explore dresses, tops, ethnic wear, western wear, co-ord sets, and accessories."
-    />
-    <meta name="theme-color" content="#FAF7F2" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-[#FAF7F2] text-[#1A1816] antialiased selection:bg-[#C9A96E]/25 selection:text-[#1A1816]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLÈNE — Modern Parisian Women's Fashion</title>
+  <meta name="description" content="Discover SOLÈNE Autumn/Winter 2026: architectural tailoring, bias-cut silks, and sculptural cashmere crafted in our Parisian atelier." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar" role="region" aria-label="Store announcements">
+    <div class="announcement-track">
+      <p class="announcement-message active" data-index="0">
+        Complimentary express worldwide shipping on orders over <span data-free-ship-label>$350</span>
+      </p>
+      <p class="announcement-message" data-index="1">
+        Autumn/Winter 2026 — <em>Quiet Form</em> is now available online &amp; in Paris
+      </p>
+      <p class="announcement-message" data-index="2">
+        Enjoy 10% off your first acquisition with code <strong>SOLENE10</strong>
+      </p>
+    </div>
+    <button class="announcement-close" id="closeAnnouncement" aria-label="Dismiss announcement">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <div class="header-left">
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 7h18M3 12h18M3 17h12" />
+          </svg>
+        </button>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a href="#collection" data-nav-filter="all">Collection</a>
+          <a href="#collection" data-nav-filter="dresses">Dresses</a>
+          <a href="#collection" data-nav-filter="outerwear">Outerwear</a>
+          <a href="#collection" data-nav-filter="tailoring">Tailoring</a>
+          <a href="#lookbook">Lookbook</a>
+          <a href="#atelier">Maison</a>
+        </nav>
+      </div>
+
+      <a href="#top" class="brand-wordmark" aria-label="SOLÈNE Home">
+        <span>SOLÈNE</span>
+        <small>PARIS</small>
+      </a>
+
+      <div class="header-right">
+        <button class="currency-trigger" id="headerCurrencyBtn" aria-label="Change currency">
+          <span id="headerCurrencyCode">USD</span>
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="openSearchBtn" aria-label="Search collection">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+        </button>
+        <button class="icon-btn badge-btn" id="openWishlistBtn" aria-label="Open wishlist">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span class="badge-count" id="wishlistBadge" hidden>0</span>
+        </button>
+        <button class="icon-btn badge-btn bag-btn" id="openBagBtn" aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 7h12l1 13H5L6 7z" />
+            <path d="M9 7a3 3 0 0 1 6 0" />
+          </svg>
+          <span class="badge-count" id="bagBadge" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="overlay-backdrop" id="mobileNavBackdrop" hidden></div>
+  <aside class="drawer drawer-left" id="mobileNavDrawer" aria-label="Mobile menu" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-title">Menu</span>
+      <button class="icon-btn" id="closeMobileNavBtn" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-nav-links">
+      <a href="#collection" data-mobile-filter="all">All Pieces</a>
+      <a href="#collection" data-mobile-filter="dresses">Dresses</a>
+      <a href="#collection" data-mobile-filter="outerwear">Outerwear</a>
+      <a href="#collection" data-mobile-filter="tailoring">Tailoring</a>
+      <a href="#collection" data-mobile-filter="essentials">Essentials</a>
+      <a href="#collection" data-mobile-filter="accessories">Accessories</a>
+      <div class="mobile-nav-divider"></div>
+      <a href="#lookbook" class="mobile-secondary-link">The Autumn Lookbook</a>
+      <a href="#atelier" class="mobile-secondary-link">The Parisian Atelier</a>
+      <button class="mobile-secondary-link text-left" id="mobileStylingBtn">Private Styling</button>
+      <button class="mobile-secondary-link text-left" id="mobileSizeGuideBtn">Size Guide</button>
+    </nav>
+    <div class="mobile-nav-footer">
+      <p>Rue Saint-Honoré, 75001 Paris</p>
+      <p class="muted">Mon–Sat · 10:00 – 19:30 CET</p>
+    </div>
+  </aside>
+
+  <main id="top">
+    <!-- Hero Campaign -->
+    <section class="hero" aria-label="Featured seasonal campaign">
+      <div class="hero-slides" id="heroSlides">
+        <article class="hero-slide active" data-slide="0">
+          <img src="https://images.pexels.com/photos/8422350/pexels-photo-8422350.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="SOLÈNE Autumn Winter neutral editorial campaign" class="hero-img" />
+          <div class="hero-scrim"></div>
+          <div class="hero-content container">
+            <p class="eyebrow">Autumn / Winter 2026</p>
+            <h1 class="hero-title">Quiet Form,<br /><em>Sculpted in Light</em></h1>
+            <p class="hero-subtitle">
+              Timeless outerwear, liquid silks, and unhurried tailoring cut from Italian virgin wool and organic mulberry silk.
+            </p>
+            <div class="hero-actions">
+              <a href="#collection" class="btn btn-primary-light">Explore Collection</a>
+              <a href="#lookbook" class="btn-link-light">View Lookbook</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="hero-slide" data-slide="1">
+          <img src="https://images.pexels.com/photos/5447797/pexels-photo-5447797.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Curated minimalist neutral garments inside the SOLÈNE atelier" class="hero-img" />
+          <div class="hero-scrim"></div>
+          <div class="hero-content container">
+            <p class="eyebrow">Evening Capsule</p>
+            <h2 class="hero-title">After Dusk,<br /><em>Pure Silhouette</em></h2>
+            <p class="hero-subtitle">
+              Fluid bias-cut gowns and asymmetric column dresses shaped with quiet precision for luminous evenings.
+            </p>
+            <div class="hero-actions">
+              <a href="#collection" class="btn btn-primary-light" data-hero-filter="dresses">Shop Evening</a>
+              <a href="#atelier" class="btn-link-light">Our Atelier</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="hero-controls container">
+        <div class="hero-dots" role="tablist" aria-label="Campaign slides">
+          <button class="hero-dot active" data-slide-to="0" role="tab" aria-selected="true" aria-label="Slide 1: Quiet Form">
+            <span class="dot-num">01</span>
+            <span class="dot-bar"></span>
+          </button>
+          <button class="hero-dot" data-slide-to="1" role="tab" aria-selected="false" aria-label="Slide 2: After Dusk">
+            <span class="dot-num">02</span>
+            <span class="dot-bar"></span>
+          </button>
+        </div>
+        <a href="#categories" class="scroll-cue" aria-label="Scroll to categories">
+          <span>Scroll</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M12 5v14M6 13l6 6 6-6" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Category Showcase -->
+    <section class="section categories-section" id="categories">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow-dark">Curated Wardrobe</p>
+            <h2 class="section-title">Shop by Silhouette</h2>
+          </div>
+          <a href="#collection" class="text-link-dark" data-nav-filter="all">View All Pieces</a>
+        </div>
+
+        <div class="category-grid">
+          <button class="category-card reveal" data-category-jump="outerwear">
+            <div class="category-media">
+              <img src="https://images.pexels.com/photos/9508865/pexels-photo-9508865.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Outerwear collection featuring tailored camel trench coat" loading="lazy" />
+            </div>
+            <div class="category-meta">
+              <h3>Outerwear</h3>
+              <span>3 Pieces</span>
+            </div>
+          </button>
+
+          <button class="category-card reveal" data-category-jump="dresses">
+            <div class="category-media">
+              <img src="https://images.unsplash.com/photo-1675186049409-f9f8f60ebb5e?auto=format&fit=crop&w=900&q=85" alt="Dresses collection featuring luminous silk evening dress" loading="lazy" />
+            </div>
+            <div class="category-meta">
+              <h3>Dresses</h3>
+              <span>2 Pieces</span>
+            </div>
+          </button>
+
+          <button class="category-card reveal" data-category-jump="tailoring">
+            <div class="category-media">
+              <img src="https://images.pexels.com/photos/7959681/pexels-photo-7959681.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Tailoring collection featuring structured beige blazer" loading="lazy" />
+            </div>
+            <div class="category-meta">
+              <h3>Tailoring</h3>
+              <span>2 Pieces</span>
+            </div>
+          </button>
+
+          <button class="category-card reveal" data-category-jump="accessories">
+            <div class="category-media">
+              <img src="https://images.pexels.com/photos/20577785/pexels-photo-20577785.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Leather accessories collection featuring minimalist brown handbag" loading="lazy" />
+            </div>
+            <div class="category-meta">
+              <h3>Accessories</h3>
+              <span>3 Pieces</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Product Collection -->
+    <section class="section collection-section" id="collection">
+      <div class="container">
+        <div class="collection-header reveal">
+          <div>
+            <p class="eyebrow-dark">The Edit</p>
+            <h2 class="section-title">Autumn / Winter Collection</h2>
+          </div>
+          <p class="collection-count" id="collectionCount">Showing 12 pieces</p>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="filter-bar reveal">
+          <div class="category-tabs" role="tablist" aria-label="Filter collection by category" id="categoryTabs">
+            <button class="tab-btn active" data-category="all" role="tab" aria-selected="true">All</button>
+            <button class="tab-btn" data-category="outerwear" role="tab" aria-selected="false">Outerwear</button>
+            <button class="tab-btn" data-category="dresses" role="tab" aria-selected="false">Dresses</button>
+            <button class="tab-btn" data-category="tailoring" role="tab" aria-selected="false">Tailoring</button>
+            <button class="tab-btn" data-category="essentials" role="tab" aria-selected="false">Essentials</button>
+            <button class="tab-btn" data-category="accessories" role="tab" aria-selected="false">Accessories</button>
+          </div>
+
+          <div class="filter-actions">
+            <button class="filter-toggle-btn" id="toggleFiltersBtn" aria-expanded="false" aria-controls="advancedFilters">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 6h16M7 12h10M10 18h4" />
+              </svg>
+              <span>Filter</span>
+              <span class="active-filter-dot" id="activeFilterDot" hidden></span>
+            </button>
+
+            <div class="sort-wrapper">
+              <label for="sortSelect" class="sr-only">Sort pieces</label>
+              <select id="sortSelect" class="sort-select">
+                <option value="featured">Sort: Featured</option>
+                <option value="newest">Sort: Newest</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Size / Color Filter Drawer -->
+        <div class="advanced-filters" id="advancedFilters" hidden>
+          <div class="filter-group">
+            <span class="filter-label">Size</span>
+            <div class="chip-row" id="sizeFilterChips">
+              <button class="filter-chip" data-size="XS">XS</button>
+              <button class="filter-chip" data-size="S">S</button>
+              <button class="filter-chip" data-size="M">M</button>
+              <button class="filter-chip" data-size="L">L</button>
+              <button class="filter-chip" data-size="OS">One Size</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Palette</span>
+            <div class="chip-row" id="colorFilterChips">
+              <button class="color-filter-chip" data-color="Camel">
+                <span class="swatch-dot" style="background:#b08962"></span>Camel
+              </button>
+              <button class="color-filter-chip" data-color="Ivory">
+                <span class="swatch-dot" style="background:#efe8dc"></span>Ivory
+              </button>
+              <button class="color-filter-chip" data-color="Espresso">
+                <span class="swatch-dot" style="background:#3e3129"></span>Espresso
+              </button>
+              <button class="color-filter-chip" data-color="Obsidian">
+                <span class="swatch-dot" style="background:#1c1917"></span>Obsidian
+              </button>
+              <button class="color-filter-chip" data-color="Taupe">
+                <span class="swatch-dot" style="background:#a59586"></span>Taupe
+              </button>
+              <button class="color-filter-chip" data-color="Cognac">
+                <span class="swatch-dot" style="background:#8a5636"></span>Cognac
+              </button>
+            </div>
+          </div>
+
+          <button class="clear-filters-btn" id="clearFiltersBtn">Reset filters</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <h3>No pieces match your current selection</h3>
+          <p>Try broadening your size, palette, or category filter to explore more of the collection.</p>
+          <button class="btn btn-outline-dark" id="resetEmptyFiltersBtn">Show All Pieces</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric Editorial Story -->
+    <section class="section atelier-section" id="atelier">
+      <div class="container atelier-grid">
+        <div class="atelier-media reveal">
+          <img src="https://images.pexels.com/photos/9060615/pexels-photo-9060615.jpeg?auto=compress&cs=tinysrgb&w=1100" alt="Editorial portrait in tailored neutral beige suiting inside the Parisian atelier" loading="lazy" />
+        </div>
+        <div class="atelier-copy reveal">
+          <p class="eyebrow-dark">The Maison</p>
+          <h2 class="editorial-title">Tailored for Quiet Confidence</h2>
+          <p class="editorial-lead">
+            Founded in the heart of Paris's 1st arrondissement, SOLÈNE approaches dressing as architecture for the body—pared back, tactile, and enduring.
+          </p>
+          <p class="editorial-body">
+            Every silhouette is draped by hand before entering small-batch production across family-owned mills in Biella, Como, and Lyon. From double-faced virgin wool to heavyweight 22-momme silk satin, our materials are chosen to soften with every season rather than chase a moment.
+          </p>
+          <div class="atelier-stats">
+            <div>
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Traceable Natural Fibers</span>
+            </div>
+            <div>
+              <span class="stat-num">Small Batch</span>
+              <span class="stat-label">Numbered Production</span>
+            </div>
+            <div>
+              <span class="stat-num">Paris · Milan</span>
+              <span class="stat-label">Atelier Craftsmanship</span>
+            </div>
+          </div>
+          <div class="atelier-actions">
+            <button class="btn btn-dark" id="openStylingBtn">Book Private Styling</button>
+            <button class="text-link-dark" id="openSizeGuideFromAtelier">View Size Guide</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lookbook Section -->
+    <section class="section lookbook-section" id="lookbook">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <p class="eyebrow-dark">Seasonal Journal</p>
+            <h2 class="section-title">The Autumn Lookbook</h2>
+          </div>
+          <p class="header-note">Select any silhouette to shop the styled pieces</p>
+        </div>
+
+        <div class="lookbook-grid">
+          <article class="look-card look-tall reveal" data-look-id="look-1" tabindex="0" role="button" aria-label="Shop Look 01: City Minimalism">
+            <div class="look-media">
+              <img src="https://images.pexels.com/photos/5531551/pexels-photo-5531551.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Look 01: Beige trench coat silhouette at golden hour" loading="lazy" />
+              <div class="look-overlay">
+                <span class="look-cta">Shop the Look</span>
+              </div>
+            </div>
+            <div class="look-info">
+              <span class="look-num">Look 01</span>
+              <h3>City Minimalism</h3>
+            </div>
+          </article>
+
+          <article class="look-card reveal" data-look-id="look-2" tabindex="0" role="button" aria-label="Shop Look 02: Warm Monochrome">
+            <div class="look-media">
+              <img src="https://images.pexels.com/photos/18968940/pexels-photo-18968940.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Look 02: City trench paired with sculptural black leather boots" loading="lazy" />
+              <div class="look-overlay">
+                <span class="look-cta">Shop the Look</span>
+              </div>
+            </div>
+            <div class="look-info">
+              <span class="look-num">Look 02</span>
+              <h3>Warm Monochrome</h3>
+            </div>
+          </article>
+
+          <article class="look-card reveal" data-look-id="look-3" tabindex="0" role="button" aria-label="Shop Look 03: Evening Poise">
+            <div class="look-media">
+              <img src="https://images.pexels.com/photos/13301470/pexels-photo-13301470.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Look 03: Minimalist silk evening dress in soft studio light" loading="lazy" />
+              <div class="look-overlay">
+                <span class="look-cta">Shop the Look</span>
+              </div>
+            </div>
+            <div class="look-info">
+              <span class="look-num">Look 03</span>
+              <h3>Evening Poise</h3>
+            </div>
+          </article>
+
+          <article class="look-card reveal" data-look-id="look-4" tabindex="0" role="button" aria-label="Shop Look 04: Tactile Essentials">
+            <div class="look-media">
+              <img src="https://images.pexels.com/photos/20577785/pexels-photo-20577785.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Look 04: Minimalist sculpted brown leather handbag in studio" loading="lazy" />
+              <div class="look-overlay">
+                <span class="look-cta">Shop the Look</span>
+              </div>
+            </div>
+            <div class="look-info">
+              <span class="look-num">Look 04</span>
+              <h3>Tactile Essentials</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Services -->
+    <section class="services-section" aria-label="Maison services">
+      <div class="container services-grid">
+        <div class="service-item">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M1 7h13v10H1zM14 10h4l4 4v3h-8z" />
+            <circle cx="5.5" cy="18.5" r="2" />
+            <circle cx="17.5" cy="18.5" r="2" />
+          </svg>
+          <h4>Complimentary Delivery</h4>
+          <p>Express DHL shipping worldwide on orders over <span data-free-ship-label>$350</span>.</p>
+        </div>
+        <div class="service-item">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <h4>30-Day Atelier Returns</h4>
+          <p>Effortless returns and complimentary size exchanges from your doorstep.</p>
+        </div>
+        <div class="service-item">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7c-2.5 0-4.5-1.5-4.5-3S9 2 10.5 3.5L12 7zm0 0c2.5 0 4.5-1.5 4.5-3S15 2 13.5 3.5L12 7z" />
+          </svg>
+          <h4>Heirloom Packaging</h4>
+          <p>Presented in cotton garment bags and linen-textured keepsake boxes.</p>
+        </div>
+        <div class="service-item">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3">
+            <path d="M12 2l2.4 7.4H22l-6 4.4 2.3 7.2L12 16.6 5.7 21l2.3-7.2-6-4.4h7.6z" />
+          </svg>
+          <h4>Private Styling</h4>
+          <p>One-on-one virtual or in-atelier wardrobe consultations in Paris.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section" id="newsletter">
+      <div class="container newsletter-inner reveal">
+        <p class="eyebrow-dark">The Private List</p>
+        <h2 class="editorial-title">Receive First Access</h2>
+        <p class="newsletter-subtitle">
+          Invitations to seasonal trunk shows, early access to numbered capsule drops, and notes from our Parisian atelier.
+        </p>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address" aria-label="Email address" required />
+          <button type="submit" class="btn btn-dark">Subscribe</button>
+        </form>
+        <p class="newsletter-feedback" id="newsletterFeedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="brand-wordmark footer-wordmark">
+          <span>SOLÈNE</span>
+          <small>PARIS</small>
+        </a>
+        <p>
+          Architectural femininity crafted with restraint. Designed in Paris, made in small batches across Italy and France.
+        </p>
+        <p class="footer-address">24 Rue Saint-Honoré, 75001 Paris<br />bonjour@maison-solene.com</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Collections</h5>
+        <ul>
+          <li><a href="#collection" data-nav-filter="all">All Ready-to-Wear</a></li>
+          <li><a href="#collection" data-nav-filter="outerwear">Outerwear</a></li>
+          <li><a href="#collection" data-nav-filter="dresses">Dresses</a></li>
+          <li><a href="#collection" data-nav-filter="tailoring">Tailoring</a></li>
+          <li><a href="#collection" data-nav-filter="essentials">Essentials</a></li>
+          <li><a href="#collection" data-nav-filter="accessories">Leather &amp; Accessories</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Maison</h5>
+        <ul>
+          <li><a href="#atelier">Our Story &amp; Atelier</a></li>
+          <li><a href="#lookbook">Autumn Lookbook</a></li>
+          <li><button class="footer-link-btn" id="footerStylingBtn">Private Styling</button></li>
+          <li><a href="#newsletter">Journal &amp; Events</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Client Care</h5>
+        <ul>
+          <li><button class="footer-link-btn" id="footerSizeGuideBtn">Size &amp; Fit Guide</button></li>
+          <li><a href="#collection" id="footerShippingInfo">Shipping &amp; Returns</a></li>
+          <li><a href="#newsletter">Contact Concierge</a></li>
+          <li><span class="footer-note">Promo code: <strong>SOLENE10</strong></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Maison SOLÈNE. All rights reserved.</p>
+      <div class="currency-selector-footer">
+        <label for="footerCurrencySelect">Currency</label>
+        <select id="footerCurrencySelect" class="footer-select">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="INR">INR (₹)</option>
+        </select>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search collection" hidden>
+    <div class="search-panel container">
+      <div class="search-header">
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search cashmere, silk dress, blazer, ivory..." autocomplete="off" />
+          <button class="search-clear" id="clearSearchBtn" hidden>Clear</button>
+        </div>
+        <button class="icon-btn" id="closeSearchBtn" aria-label="Close search">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="popular-searches" id="popularSearches">
+        <span>Popular:</span>
+        <button class="suggestion-pill" data-query="Cashmere">Cashmere</button>
+        <button class="suggestion-pill" data-query="Silk">Silk</button>
+        <button class="suggestion-pill" data-query="Blazer">Blazer</button>
+        <button class="suggestion-pill" data-query="Evening">Evening</button>
+        <button class="suggestion-pill" data-query="Leather">Leather</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Shared Drawer Backdrop -->
+  <div class="overlay-backdrop" id="drawerBackdrop" hidden></div>
+
+  <!-- Shopping Bag Drawer -->
+  <aside class="drawer drawer-right" id="bagDrawer" role="dialog" aria-modal="true" aria-label="Shopping bag" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-title">Shopping Bag <small id="bagDrawerCount">(0)</small></span>
+      <button class="icon-btn" id="closeBagBtn" aria-label="Close shopping bag">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="shipping-progress" id="shippingProgressWrap">
+      <p id="shippingProgressText">Add $350 more for complimentary express shipping</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="shippingProgressBar" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Bag Items View -->
+    <div class="drawer-body" id="bagItemsView">
+      <div class="bag-items" id="bagItemsList"></div>
+      <div class="drawer-empty" id="bagEmptyState" hidden>
+        <p>Your shopping bag is currently empty.</p>
+        <button class="btn btn-outline-dark" id="bagExploreBtn">Explore Collection</button>
+      </div>
+    </div>
+
+    <!-- Checkout Form View -->
+    <div class="drawer-body" id="checkoutFormView" hidden>
+      <button class="back-link" id="backToBagBtn">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+        Back to bag
+      </button>
+      <h3 class="checkout-heading">Express Checkout</h3>
+      <form id="checkoutForm" class="stacked-form">
+        <div class="form-field">
+          <label for="chkEmail">Email Address</label>
+          <input type="email" id="chkEmail" required placeholder="claire@example.com" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="chkFirst">First Name</label>
+            <input type="text" id="chkFirst" required placeholder="Claire" />
+          </div>
+          <div class="form-field">
+            <label for="chkLast">Last Name</label>
+            <input type="text" id="chkLast" required placeholder="Laurent" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="chkAddress">Shipping Address</label>
+          <input type="text" id="chkAddress" required placeholder="18 Rue de Rivoli" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="chkCity">City</label>
+            <input type="text" id="chkCity" required placeholder="Paris" />
+          </div>
+          <div class="form-field">
+            <label for="chkZip">Postal Code</label>
+            <input type="text" id="chkZip" required placeholder="75004" />
+          </div>
+        </div>
+        <div class="checkout-note">
+          Demo storefront — no payment card is charged upon placing this order.
+        </div>
+        <button type="submit" class="btn btn-dark btn-full">Place Order · <span id="checkoutBtnTotal">$0</span></button>
+      </form>
+    </div>
+
+    <!-- Order Confirmation View -->
+    <div class="drawer-body" id="orderSuccessView" hidden>
+      <div class="order-success">
+        <div class="success-icon">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+        </div>
+        <p class="eyebrow-dark">Order Confirmed</p>
+        <h3>Merci for Your Order</h3>
+        <p>Your confirmation receipt <strong id="orderRefCode">SLN-102488</strong> has been prepared for <span id="orderConfirmEmail"></span>.</p>
+        <p class="muted">Our Parisian atelier will dispatch your garment-bagged pieces within 24 hours.</p>
+        <button class="btn btn-dark btn-full" id="continueShoppingBtn">Continue Exploring</button>
+      </div>
+    </div>
+
+    <!-- Bag Footer Summary -->
+    <div class="drawer-footer" id="bagFooter">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Promo code (try SOLENE10)" aria-label="Promo code" />
+        <button class="btn btn-outline-dark btn-sm" id="applyPromoBtn">Apply</button>
+      </div>
+      <p class="promo-msg" id="promoMsg"></p>
+
+      <div class="summary-lines">
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span id="bagSubtotal">$0</span>
+        </div>
+        <div class="summary-line discount-line" id="bagDiscountRow" hidden>
+          <span>Discount (<span id="bagDiscountLabel">SOLENE10</span>)</span>
+          <span id="bagDiscount">-$0</span>
+        </div>
+        <div class="summary-line">
+          <span>Shipping</span>
+          <span id="bagShipping">Calculated at checkout</span>
+        </div>
+        <div class="summary-line total-line">
+          <span>Total</span>
+          <span id="bagTotal">$0</span>
+        </div>
+      </div>
+
+      <button class="btn btn-dark btn-full" id="proceedCheckoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside class="drawer drawer-right" id="wishlistDrawer" role="dialog" aria-modal="true" aria-label="Wishlist" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-title">Saved Pieces <small id="wishlistDrawerCount">(0)</small></span>
+      <button class="icon-btn" id="closeWishlistBtn" aria-label="Close wishlist">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body">
+      <div class="wishlist-items" id="wishlistItemsList"></div>
+      <div class="drawer-empty" id="wishlistEmptyState" hidden>
+        <p>You haven't saved any pieces yet.</p>
+        <button class="btn btn-outline-dark" id="wishlistExploreBtn">Discover Pieces</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Product Quick View Modal -->
+  <div class="modal-backdrop" id="quickViewModal" role="dialog" aria-modal="true" aria-label="Product quick view" hidden>
+    <div class="modal-card modal-product">
+      <button class="modal-close" id="closeQuickViewBtn" aria-label="Close quick view">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="qv-grid" id="qvContent"></div>
+    </div>
+  </div>
+
+  <!-- Lookbook Modal -->
+  <div class="modal-backdrop" id="lookbookModal" role="dialog" aria-modal="true" aria-label="Shop the look" hidden>
+    <div class="modal-card modal-lookbook">
+      <button class="modal-close" id="closeLookbookBtn" aria-label="Close lookbook modal">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="lb-modal-grid" id="lookbookModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Size Guide Modal -->
+  <div class="modal-backdrop" id="sizeGuideModal" role="dialog" aria-modal="true" aria-label="Size guide" hidden>
+    <div class="modal-card modal-compact">
+      <button class="modal-close" id="closeSizeGuideBtn" aria-label="Close size guide">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="modal-inner">
+        <p class="eyebrow-dark">Atelier Fit</p>
+        <h3 class="modal-title">Size &amp; Measurement Guide</h3>
+        <div class="unit-toggle" role="group" aria-label="Measurement units">
+          <button class="unit-btn active" data-unit="cm">Centimeters (cm)</button>
+          <button class="unit-btn" data-unit="in">Inches (in)</button>
+        </div>
+        <div class="table-wrap">
+          <table class="size-table" id="sizeGuideTable"></table>
+        </div>
+        <p class="size-note">Our silhouettes are cut with an intentionally relaxed drape. Between sizes? We suggest sizing down for a closer tailored fit.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Private Styling Modal -->
+  <div class="modal-backdrop" id="stylingModal" role="dialog" aria-modal="true" aria-label="Book private styling" hidden>
+    <div class="modal-card modal-compact">
+      <button class="modal-close" id="closeStylingBtn" aria-label="Close styling booking">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="modal-inner">
+        <p class="eyebrow-dark">Paris Atelier &amp; Virtual</p>
+        <h3 class="modal-title">Private Styling Appointment</h3>
+        <p class="modal-lead">Meet with a dedicated Maison stylist for seasonal wardrobe curation, tailoring adjustments, or event dressing.</p>
+        <form id="stylingForm" class="stacked-form">
+          <div class="form-field">
+            <label for="styName">Full Name</label>
+            <input type="text" id="styName" required placeholder="Elena Moreau" />
+          </div>
+          <div class="form-field">
+            <label for="styEmail">Email Address</label>
+            <input type="email" id="styEmail" required placeholder="elena@example.com" />
+          </div>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="styType">Session Format</label>
+              <select id="styType">
+                <option value="Paris Atelier">Paris Atelier (Rue Saint-Honoré)</option>
+                <option value="Private Video">Private Video Consultation</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="styDate">Preferred Date</label>
+              <input type="date" id="styDate" required />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="styNotes">Wardrobe Focus (Optional)</label>
+            <textarea id="styNotes" rows="2" placeholder="Evening gown, winter coat capsule, travel tailoring..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-dark btn-full">Request Appointment</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
 </html>
